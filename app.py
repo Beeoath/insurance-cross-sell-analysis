@@ -25,14 +25,14 @@ from db import (
     run_sql_file_query,
 )
 
-COLOR_BG = "#ffffff"
-COLOR_PANEL = "#f4f6fa"
-COLOR_BORDER = "#e3e7ef"
-COLOR_TEXT = "#1a1f2b"
-COLOR_TEXT_MUTED = "#5b6475"
-COLOR_ACCENT = "#2563eb"
-COLOR_SECONDARY = "#64748b"
-COLOR_REFERENCE = "#94a3b8"
+COLOR_BG = "#0b1220"
+COLOR_PANEL = "#121a2e"
+COLOR_BORDER = "#1f2a44"
+COLOR_TEXT = "#e8ecf4"
+COLOR_TEXT_MUTED = "#8b97ae"
+COLOR_ACCENT = "#f5a524"
+COLOR_SECONDARY = "#8b97ae"
+COLOR_REFERENCE = "#6b7794"
 
 MIN_SEGMENT_LIMIT = 100
 MAX_SEGMENT_LIMIT = 5000
@@ -57,12 +57,39 @@ CUSTOM_CSS = f"""
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
       "Helvetica Neue", Arial, sans-serif;
   }}
+  header[data-testid="stHeader"] {{
+    background-color: {COLOR_BG};
+    border-bottom: 1px solid {COLOR_BORDER};
+  }}
   section[data-testid="stSidebar"] {{
     background-color: {COLOR_PANEL};
     border-right: 1px solid {COLOR_BORDER};
   }}
+  section[data-testid="stSidebar"] .stMarkdown,
+  section[data-testid="stSidebar"] label,
+  section[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {{
+    color: {COLOR_TEXT};
+  }}
+  section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {{
+    color: {COLOR_TEXT_MUTED};
+  }}
+  div[data-testid="stSlider"] [data-testid="stTickBarMin"],
+  div[data-testid="stSlider"] [data-testid="stTickBarMax"] {{
+    color: {COLOR_TEXT_MUTED};
+  }}
+  div[data-testid="stSlider"] [data-testid="stThumbValue"] {{
+    color: {COLOR_ACCENT};
+  }}
+  div[data-testid="stSlider"] [data-baseweb="slider"] > div > div {{
+    background-color: {COLOR_BORDER};
+  }}
+  div[data-testid="stSlider"] [role="slider"] {{
+    background-color: {COLOR_ACCENT};
+    border-color: {COLOR_ACCENT};
+    box-shadow: none;
+  }}
   .page-header {{
-    padding-bottom: 0.75rem;
+    padding-bottom: 0.85rem;
     border-bottom: 1px solid {COLOR_BORDER};
     margin-bottom: 1.25rem;
   }}
@@ -85,10 +112,11 @@ CUSTOM_CSS = f"""
     margin-bottom: 1rem;
   }}
   .kpi-card {{
-    background-color: {COLOR_BG};
+    background-color: {COLOR_PANEL};
     border: 1px solid {COLOR_BORDER};
     border-radius: 8px;
     padding: 0.95rem 1.05rem;
+    box-shadow: none;
   }}
   .kpi-label {{
     font-size: 0.78rem;
@@ -112,6 +140,7 @@ CUSTOM_CSS = f"""
     border-radius: 8px;
     padding: 1rem 1.15rem;
     margin-bottom: 1.25rem;
+    box-shadow: none;
   }}
   .findings-title {{
     font-size: 0.85rem;
@@ -140,6 +169,10 @@ CUSTOM_CSS = f"""
     font-weight: 500;
     padding: 0.5rem 0.25rem;
     border-bottom: 2px solid transparent;
+    background-color: transparent;
+  }}
+  .stTabs [data-baseweb="tab"]:hover {{
+    color: {COLOR_TEXT};
   }}
   .stTabs [aria-selected="true"] {{
     color: {COLOR_ACCENT} !important;
@@ -148,9 +181,58 @@ CUSTOM_CSS = f"""
   .stTabs [data-baseweb="tab-highlight"] {{
     background-color: {COLOR_ACCENT};
   }}
+  div[data-testid="stExpander"] {{
+    background-color: {COLOR_PANEL};
+    border: 1px solid {COLOR_BORDER};
+    border-radius: 8px;
+    box-shadow: none;
+  }}
+  div[data-testid="stExpander"] summary {{
+    color: {COLOR_TEXT};
+  }}
+  div[data-testid="stExpander"] summary:hover {{
+    color: {COLOR_ACCENT};
+  }}
+  div[data-testid="stExpanderDetails"] {{
+    background-color: {COLOR_PANEL};
+    color: {COLOR_TEXT};
+    border-top: 1px solid {COLOR_BORDER};
+  }}
+  div[data-testid="stDataFrame"] {{
+    border: 1px solid {COLOR_BORDER};
+    border-radius: 8px;
+    overflow: hidden;
+  }}
+  div[data-testid="stDownloadButton"] button,
+  div[data-testid="stFileUploader"] button {{
+    background-color: {COLOR_PANEL};
+    color: {COLOR_TEXT};
+    border: 1px solid {COLOR_BORDER};
+    border-radius: 6px;
+    box-shadow: none;
+  }}
+  div[data-testid="stDownloadButton"] button:hover,
+  div[data-testid="stFileUploader"] button:hover {{
+    border-color: {COLOR_ACCENT};
+    color: {COLOR_ACCENT};
+    background-color: {COLOR_PANEL};
+  }}
+  div[data-testid="stFileUploaderDropzone"] {{
+    background-color: {COLOR_PANEL};
+    border: 1px dashed {COLOR_BORDER};
+    border-radius: 8px;
+    color: {COLOR_TEXT};
+  }}
+  div[data-testid="stFileUploaderDropzone"] small {{
+    color: {COLOR_TEXT_MUTED};
+  }}
   @media (max-width: 768px) {{
     .kpi-grid {{
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+    }}
+    .kpi-card {{
+      padding: 0.8rem 0.85rem;
     }}
     .kpi-value {{
       font-size: 1.25rem;
@@ -158,13 +240,20 @@ CUSTOM_CSS = f"""
     .page-title {{
       font-size: 1.35rem;
     }}
+    .findings-box {{
+      padding: 0.85rem 0.95rem;
+    }}
+    .stTabs [data-baseweb="tab-list"] {{
+      gap: 0.45rem;
+      overflow-x: auto;
+    }}
   }}
 </style>
 """
 
 
 def apply_styles() -> None:
-    """Inject flat light-theme CSS into the Streamlit page."""
+    """Inject flat dark-navy CSS with amber accents into the Streamlit page."""
     st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
 
@@ -175,9 +264,9 @@ def style_plotly_figure(
     y_title: str = "",
     height: int = 340,
 ) -> go.Figure:
-    """Apply consistent light, transparent styling to Plotly figures."""
+    """Apply consistent dark, transparent styling to Plotly figures."""
     fig.update_layout(
-        template="plotly_white",
+        template="plotly_dark",
         title={"text": title, "font": {"size": 14, "color": COLOR_TEXT}},
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
@@ -189,12 +278,16 @@ def style_plotly_figure(
             "gridcolor": COLOR_BORDER,
             "zerolinecolor": COLOR_BORDER,
             "linecolor": COLOR_BORDER,
+            "tickfont": {"color": COLOR_TEXT_MUTED},
+            "title_font": {"color": COLOR_TEXT_MUTED},
         },
         yaxis={
             "title": y_title,
             "gridcolor": COLOR_BORDER,
             "zerolinecolor": COLOR_BORDER,
             "linecolor": COLOR_BORDER,
+            "tickfont": {"color": COLOR_TEXT_MUTED},
+            "title_font": {"color": COLOR_TEXT_MUTED},
         },
         legend={
             "orientation": "h",
@@ -202,6 +295,13 @@ def style_plotly_figure(
             "y": 1.02,
             "xanchor": "right",
             "x": 1,
+            "bgcolor": "rgba(0,0,0,0)",
+            "font": {"color": COLOR_TEXT_MUTED},
+        },
+        hoverlabel={
+            "bgcolor": COLOR_PANEL,
+            "bordercolor": COLOR_BORDER,
+            "font": {"color": COLOR_TEXT},
         },
     )
     return fig
@@ -368,6 +468,7 @@ def render_attribute_response_block(
         line_width=1.5,
         annotation_text=f"Rata-rata {format_decimal(avg_response, 2)}%",
         annotation_position="top right",
+        annotation_font={"color": COLOR_TEXT_MUTED, "size": 11},
     )
     style_plotly_figure(fig, "", x_title="", y_title="Tertarik (%)", height=250)
     st.plotly_chart(fig, width="stretch")
@@ -408,6 +509,7 @@ def render_summary_tab(
             line_width=1.5,
             annotation_text=f"Rata-rata {format_decimal(avg_response, 2)}%",
             annotation_position="top right",
+            annotation_font={"color": COLOR_TEXT_MUTED, "size": 11},
         )
         style_plotly_figure(
             fig_age,
@@ -437,6 +539,7 @@ def render_summary_tab(
             line_width=1.5,
             annotation_text=f"Rata-rata {format_decimal(avg_response, 2)}%",
             annotation_position="top right",
+            annotation_font={"color": COLOR_TEXT_MUTED, "size": 11},
         )
         style_plotly_figure(
             fig_prem,
@@ -522,6 +625,7 @@ def render_segment_tab(
             line_width=1.5,
             annotation_text="Rata-rata (1,0)",
             annotation_position="top",
+            annotation_font={"color": COLOR_TEXT_MUTED, "size": 11},
         )
         style_plotly_figure(
             fig_lift,
@@ -621,6 +725,7 @@ def render_channel_tab(
         line_width=1.5,
         annotation_text=f"Rata-rata {format_decimal(avg_response, 2)}%",
         annotation_position="top right",
+        annotation_font={"color": COLOR_TEXT_MUTED, "size": 11},
     )
     style_plotly_figure(
         fig,

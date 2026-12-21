@@ -1,0 +1,5 @@
+{
+  "name": "Analisis Cross-Sell Asuransi",
+  "description": "Dashboard analisis cross-sell asuransi kendaraan untuk menentukan prioritas segmen nasabah, saluran penjualan, dan kualitas data.",
+  "requestFramePermissions": []
+}
